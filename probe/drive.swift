@@ -9,7 +9,12 @@ func current()->String{ let s=TISCopyCurrentKeyboardInputSource().takeRetainedVa
 func key(_ c:CGKeyCode,_ f:CGEventFlags=[]){ for d in [true,false]{ let e=CGEvent(keyboardEventSource:nil,virtualKey:c,keyDown:d)!; e.flags=f; e.post(tap:.cghidEventTap); usleep(70000)} }
 print("trusted",AXIsProcessTrusted())
 let a=CommandLine.arguments
-_ = select("com.apple.inputmethod.Korean"); _ = select("com.apple.inputmethod.Korean.2SetKorean"); RunLoop.current.run(until:Date()+1.0)
+_ = select("com.apple.inputmethod.Korean"); _ = select("com.apple.inputmethod.Korean.2SetKorean"); RunLoop.current.run(until:Date()+2.0)
+if a.contains("prep") { print("prep",current()); exit(0) }
+if a.contains("toggle") { _ = select("com.apple.keylayout.ABC"); RunLoop.current.run(until:Date()+1.0); _ = select("com.apple.inputmethod.Korean.2SetKorean"); RunLoop.current.run(until:Date()+2.0) }
+func click(_ x:Double,_ y:Double){ for t in [CGEventType.leftMouseDown,.leftMouseUp]{ CGEvent(mouseEventSource:nil,mouseType:t,mouseCursorPosition:CGPoint(x:x,y:y),mouseButton:.left)!.post(tap:.cghidEventTap); usleep(80000)} }
+if let l=CGWindowListCopyWindowInfo([.optionOnScreenOnly],kCGNullWindowID) as? [[String:Any]] { for x in l { if (x[kCGWindowOwnerName as String] as? String)=="Electron", let b=x[kCGWindowBounds as String] as? [String:Double], b["Width"]! > 500 { print("win",b); click(b["X"]!+100,b["Y"]!+60); break } } }
+usleep(500000)
 print("current",current(),"front",NSWorkspace.shared.frontmostApplication?.localizedName ?? "nil")
 for c:CGKeyCode in [2,40,1,1,32,2] { key(c) }
 usleep(300000)
