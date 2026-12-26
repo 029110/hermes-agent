@@ -1,0 +1,25 @@
+name: proof-ime-mac
+on:
+  push:
+    branches: ['proof/ime-mac-*']
+permissions:
+  contents: read
+jobs:
+  ime:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd probe && npm init -y >/dev/null && npm i electron@40 --no-audit --no-fund
+        timeout-minutes: 6
+      - run: cd probe && swiftc drive.swift -o drive && bash run.sh
+        timeout-minutes: 6
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.os }}
+          path: probe/out*

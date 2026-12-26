@@ -1,0 +1,8 @@
+<meta charset=utf8><div id=ed contenteditable style="border:1px solid;min-height:40px;font-size:24px"></div><input id=pal style="font-size:24px">
+<script>const {ipcRenderer}=require('electron');const mode=new URLSearchParams(location.search).get('mode');const ed=document.getElementById('ed'),pal=document.getElementById('pal');ed.focus();
+const st=()=>` ed=${JSON.stringify(ed.textContent)} pal=${JSON.stringify(pal.value)} act=${document.activeElement.id}`;
+const log=l=>ipcRenderer.send('log',l);
+for(const t of ['keydown','keyup'])window.addEventListener(t,e=>{log(`${t} key=${e.key} code=${e.code} kc=${e.keyCode} meta=${e.metaKey} composing=${e.isComposing}`+st());
+ if(t==='keydown'&&e.metaKey&&e.code==='KeyK'){e.preventDefault();if(mode==='focus')pal.focus();if(mode==='unmount'){ed.remove();pal.focus()}log('  ->handled'+st())}},true);
+for(const t of ['compositionstart','compositionupdate','compositionend','beforeinput','input','paste'])document.addEventListener(t,e=>log(`${t} data=${e.data} type=${e.inputType||''} tgt=${e.target.id}`+st()),true);
+</script>
