@@ -7384,6 +7384,7 @@
     "skills.plugins.updateConsentBody",
     "skills.plugins.updateConsentConfirm",
     "skills.plugins.updateConsentTitle",
+    "skills.plugins.updateDesktopHalfFailed",
     "skills.plugins.updateFailed",
     "skills.plugins.updateScanBlocked",
     "skills.plugins.updateScanBody",
